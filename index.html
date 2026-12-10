@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMNITRIX // Codon Stream - Galvanic Alien Database</title>
+  
+  <!-- Futuristic & Sci-Fi Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mode-active">
+  <!-- Dynamic Particle Canvas for Galvan Nanites & Cosmic Grid -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="crt-scanlines" id="scanlines-layer"></div>
+
+  <!-- Main HUD Wrapper -->
+  <div class="hud-container">
+    
+    <!-- Top System Header -->
+    <header class="hud-header">
+      <div class="header-left">
+        <div class="omnitrix-badge-mini" id="mini-omnitrix-icon" title="Toggle Omnitrix Mode">
+          <svg viewBox="0 0 100 100" class="mini-hourglass">
+            <circle cx="50" cy="50" r="46" fill="#111" stroke="currentColor" stroke-width="6"/>
+            <polygon points="26,20 74,20 50,48" fill="currentColor"/>
+            <polygon points="26,80 74,80 50,52" fill="currentColor"/>
+            <circle cx="50" cy="50" r="10" fill="#111"/>
+          </svg>
+        </div>
+        <div class="header-title-box">
+          <div class="system-status-tag">GALVAN PRIME // LEVEL 10 CLEARANCE</div>
+          <h1 class="main-title">OMNITRIX <span class="highlight">CODON STREAM</span></h1>
+          <div class="system-sub">INTERGALACTIC DNA REPOSITORY &bull; AZMUTH PROTOTYPE</div>
+        </div>
+      </div>
+
+      <!-- Live Omnitrix System Telemetry -->
+      <div class="header-right">
+        <div class="telemetry-item">
+          <span class="telemetry-label">CORE STATE</span>
+          <span class="telemetry-value" id="core-state-display">ACTIVE // ONLINE</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">SAMPLES</span>
+          <span class="telemetry-value text-green" id="samples-count">20 LOADED</span>
+        </div>
+        
+        <!-- Controls: Sound & Scanlines -->
+        <div class="header-actions">
+          <button class="hud-btn-icon" id="btn-toggle-sound" title="Toggle Synthesized Audio FX">
+            <span class="icon" id="sound-icon">🔊</span>
+            <span class="btn-text">SFX: ON</span>
+          </button>
+          <button class="hud-btn-icon" id="btn-toggle-scanlines" title="Toggle CRT Scanline HUD">
+            <span class="icon">📺</span>
+            <span class="btn-text">HUD FX</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Omnitrix Console / Hero Section -->
+    <section class="omnitrix-console-section">
+      <div class="console-card">
+        <div class="console-grid">
+          
+          <!-- Left: Mode Switcher & Protocol Selectors -->
+          <div class="console-left">
+            <div class="section-badge">DIAL CONTROLS</div>
+            <h2 class="console-subheading">OMNITRIX CORE</h2>
+            <p class="console-desc">
+              Direct Galvan interface with the Codon Stream on Primus. Turn the dial to cycle aliens, or slam the core to trigger instant transformation!
+            </p>
+            
+            <div class="mode-selector-group">
+              <span class="selector-title">OPERATING PROTOCOL:</span>
+              <div class="mode-buttons">
+                <button class="mode-btn active" data-mode="active">
+                  <span class="status-dot green"></span> ACTIVE
+                </button>
+                <button class="mode-btn" data-mode="recharge">
+                  <span class="status-dot red"></span> TIMEOUT
+                </button>
+                <button class="mode-btn" data-mode="destruct">
+                  <span class="status-dot yellow"></span> DESTRUCT
+                </button>
+                <button class="mode-btn" data-mode="recalibrated">
+                  <span class="status-dot cyan"></span> RECALIBRATE
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="action-buttons-wrap">
+              <button class="btn-omnitrix-primary" id="btn-random-transform">
+                <span class="btn-flash"></span>
+                <span class="btn-icon">⚡</span>
+                <span class="btn-label">RANDOM TRANSFORMATION</span>
+              </button>
+              <button class="btn-omnitrix-secondary" id="btn-open-matcher">
+                <span class="btn-icon">🧬</span>
+                <span class="btn-label">WHICH ALIEN ARE YOU?</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center: 3D Interactive Dial Graphic & Transformation Ring -->
+          <div class="console-center">
+            <div class="dial-chassis" id="omnitrix-dial-chassis">
+              <div class="dial-outer-ring">
+                <!-- Rotatable Dial Bezel with Rivets and Notches -->
+                <div class="dial-bezel" id="dial-bezel">
+                  <div class="bezel-notch n1"></div>
+                  <div class="bezel-notch n2"></div>
+                  <div class="bezel-notch n3"></div>
+                  <div class="bezel-notch n4"></div>
+                  <div class="bezel-notch n5"></div>
+                  <div class="bezel-notch n6"></div>
+                  <div class="bezel-notch n7"></div>
+                  <div class="bezel-notch n8"></div>
+                  
+                  <!-- The Glowing Glass Core -->
+                  <div class="dial-core" id="dial-core-btn" title="Click to Slam Omnitrix & Transform!">
+                    <div class="core-glass-reflection"></div>
+                    <div class="core-hourglass" id="core-hourglass">
+                      <div class="hourglass-wing wing-top"></div>
+                      <div class="hourglass-wing wing-bottom"></div>
+                      <div class="core-center-node"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dial Navigation Arrows -->
+                <button class="dial-nav-btn prev" id="dial-prev-btn" title="Previous Alien (Left Arrow)">◀</button>
+                <button class="dial-nav-btn next" id="dial-next-btn" title="Next Alien (Right Arrow)">▶</button>
+              </div>
+
+              <!-- Quick Silhouette Display on Dial -->
+              <div class="dial-target-label" id="dial-target-label">
+                <span class="target-prefix">INDEX LOCKED:</span>
+                <span class="target-name" id="dial-alien-name">HEATBLAST</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Hologram Preview Box -->
+          <div class="console-right">
+            <div class="hologram-dossier-preview" id="hologram-preview-box">
+              <div class="hologram-lens">
+                <div class="hologram-cone"></div>
+                <div class="hologram-avatar-wrap" id="hologram-avatar-wrap">
+                  <!-- SVG will be injected dynamically -->
+                </div>
+              </div>
+              <div class="hologram-meta">
+                <div class="holo-species" id="holo-species-name">SPECIES: Pyronite</div>
+                <div class="holo-homeworld" id="holo-homeworld-name">HOME: Pyros</div>
+                <div class="holo-quote" id="holo-quote-text">"Think fast! Things are about to heat up!"</div>
+                <button class="holo-inspect-btn" id="holo-inspect-trigger">
+                  VIEW FULL DNA SPEC &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Hub Tabs: Codon Database vs Battle Arena vs DNA Matcher -->
+    <nav class="hud-tabs">
+      <button class="hud-tab-btn active" data-tab="catalog">
+        <span class="tab-icon">🧬</span>
+        <span class="tab-title">DNA CATALOG (<span id="tab-count-badge">20</span>)</span>
+      </button>
+      <button class="hud-tab-btn" data-tab="arena">
+        <span class="tab-icon">⚔️</span>
+        <span class="tab-title">DNA BATTLE ARENA</span>
+      </button>
+      <button class="hud-tab-btn" data-tab="quiz">
+        <span class="tab-icon">🎯</span>
+        <span class="tab-title">BIOMETRIC DNA TEST</span>
+      </button>
+      <button class="hud-tab-btn" data-tab="lore">
+        <span class="tab-icon">📜</span>
+        <span class="tab-title">GALVAN ARCHIVES & LORE</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: ALIEN CATALOG ==================== -->
+    <section class="tab-content active" id="tab-catalog">
+      
+      <!-- Filter and Search Controls Toolbar -->
+      <div class="catalog-toolbar">
+        
+        <!-- Search Input -->
+        <div class="search-box-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="alien-search-input" placeholder="Search alien name, species, abilities, planet..." autocomplete="off">
+          <button class="search-clear-btn" id="search-clear-btn" style="display: none;">&times;</button>
+        </div>
+
+        <!-- Series / Era Filters -->
+        <div class="filter-group">
+          <span class="filter-label">SERIES:</span>
+          <div class="filter-buttons" id="era-filter-buttons">
+            <button class="filter-btn active" data-era="all">ALL (20)</button>
+            <button class="filter-btn" data-era="classic">CLASSIC TEN</button>
+            <button class="filter-btn" data-era="alienforce">ALIEN FORCE</button>
+            <button class="filter-btn" data-era="omniverse">OMNIVERSE</button>
+            <button class="filter-btn" data-era="cosmic">COSMIC GODS</button>
+          </div>
+        </div>
+
+        <!-- Class / Combat Style Filters -->
+        <div class="filter-group">
+          <span class="filter-label">COMBAT CLASS:</span>
+          <div class="filter-buttons" id="class-filter-buttons">
+            <button class="filter-btn active" data-class="all">ALL CLASSES</button>
+            <button class="filter-btn" data-class="strength">STRENGTH & BRAWN</button>
+            <button class="filter-btn" data-class="speed">SPEED & REFLEX</button>
+            <button class="filter-btn" data-class="tech">TECH & BRAIN</button>
+            <button class="filter-btn" data-class="fire">ENERGY & FIRE</button>
+            <button class="filter-btn" data-class="stealth">STEALTH & PHANTOM</button>
+            <button class="filter-btn" data-class="cosmic">COSMIC REALITY</button>
+          </div>
+        </div>
+
+        <!-- Sort Select -->
+        <div class="sort-group">
+          <span class="filter-label">SORT BY:</span>
+          <select id="sort-select" class="hud-select">
+            <option value="default">Default Order</option>
+            <option value="strength-desc">Highest Strength</option>
+            <option value="speed-desc">Highest Speed</option>
+            <option value="intelligence-desc">Highest Intellect</option>
+            <option value="durability-desc">Highest Durability</option>
+            <option value="energy-desc">Highest Energy Blast</option>
+            <option value="name-asc">Alphabetical (A - Z)</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Alien Card Grid -->
+      <div class="aliens-grid" id="aliens-grid">
+        <!-- Rendered via JavaScript -->
+      </div>
+
+      <!-- Empty State Warning -->
+      <div class="empty-state" id="empty-state" style="display: none;">
+        <div class="empty-icon">⚠️</div>
+        <h3>NO DNA SIGNATURES FOUND</h3>
+        <p>No alien forms match your current search query or filter parameters in the Primus Codon Stream.</p>
+        <button class="btn-omnitrix-secondary" id="btn-reset-filters">RESET ALL FILTERS</button>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: DNA BATTLE ARENA ==================== -->
+    <section class="tab-content" id="tab-arena">
+      <div class="arena-container">
+        
+        <div class="arena-header">
+          <div class="section-badge">TACTICAL COMBAT MATRIX</div>
+          <h2 class="arena-title">OMNITRIX DNA BATTLE SIMULATOR</h2>
+          <p class="arena-desc">
+            Pit any two alien transformations against each other in Azmuth's holographic combat chamber. The computer calculates elemental advantages, speed kinetics, raw force, and durability to simulate an epic blow-by-blow battle!
+          </p>
+        </div>
+
+        <!-- Combatants Selection Area -->
+        <div class="arena-ring">
+          
+          <!-- Fighter 1 -->
+          <div class="arena-fighter-box" id="fighter-1-box">
+            <div class="fighter-tag">COMBATANT 1</div>
+            <select class="hud-select fighter-select" id="fighter-1-select">
+              <!-- Populated by JS -->
+            </select>
+            <div class="fighter-avatar-wrap" id="fighter-1-avatar"></div>
+            <h3 class="fighter-name" id="fighter-1-name">Heatblast</h3>
+            <div class="fighter-species" id="fighter-1-species">Pyronite</div>
+            <div class="fighter-stats-list" id="fighter-1-stats"></div>
+          </div>
+
+          <!-- VS Center Node & Battle Trigger -->
+          <div class="arena-vs-column">
+            <div class="vs-emblem">VS</div>
+            <button class="btn-omnitrix-primary pulse-glow" id="btn-start-battle">
+              <span class="btn-icon">⚡</span>
+              <span>SIMULATE BATTLE!</span>
+            </button>
+            <button class="btn-omnitrix-secondary mt-2" id="btn-random-matchup">
+              <span>RANDOM DUEL</span>
+            </button>
+          </div>
+
+          <!-- Fighter 2 -->
+          <div class="arena-fighter-box" id="fighter-2-box">
+            <div class="fighter-tag">COMBATANT 2</div>
+            <select class="hud-select fighter-select" id="fighter-2-select">
+              <!-- Populated by JS -->
+            </select>
+            <div class="fighter-avatar-wrap" id="fighter-2-avatar"></div>
+            <h3 class="fighter-name" id="fighter-2-name">Diamondhead</h3>
+            <div class="fighter-species" id="fighter-2-species">Petrosapien</div>
+            <div class="fighter-stats-list" id="fighter-2-stats"></div>
+          </div>
+
+        </div>
+
+        <!-- Simulation Results / Combat Terminal -->
+        <div class="battle-terminal" id="battle-terminal" style="display: none;">
+          <div class="terminal-bar">
+            <span class="terminal-title">COMBAT SIMULATION STREAM // PROTOCOL OMEGA</span>
+            <span class="terminal-badge" id="battle-winner-badge">ANALYZING...</span>
+          </div>
+          <div class="terminal-body" id="battle-log-body">
+            <!-- Combat log rounds appear here -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BIOMETRIC DNA MATCHER QUIZ ==================== -->
+    <section class="tab-content" id="tab-quiz">
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <div class="section-badge">GALVAN BIOMETRIC SYNC</div>
+          <h2 class="quiz-title">WHICH ALIEN FORM SUITS YOUR DNA?</h2>
+          <p class="quiz-desc">
+            Answer 4 rapid tactical scenarios to calibrate your psychological frequency and discover your true primary Omnitrix alien form.
+          </p>
+        </div>
+
+        <!-- Quiz Step Card -->
+        <div class="quiz-card" id="quiz-card">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 25%;"></div>
+          </div>
+          <div class="quiz-step-indicator" id="quiz-step-indicator">SCENARIO 1 OF 4</div>
+          <h3 class="quiz-question" id="quiz-question-text">
+            Vilgax's fleet is invading Bellwood! What is your immediate tactical response?
+          </h3>
+
+          <div class="quiz-options-grid" id="quiz-options-container">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Quiz Result Certificate Card -->
+        <div class="quiz-result-card" id="quiz-result-card" style="display: none;">
+          <div class="result-badge">DNA COMPATIBILITY CONFIRMED (99.8%)</div>
+          <div class="result-avatar-wrap" id="result-alien-avatar"></div>
+          <h2 class="result-alien-name" id="result-alien-name">HEATBLAST</h2>
+          <div class="result-species" id="result-alien-species">SPECIES: Pyronite</div>
+          <p class="result-alien-desc" id="result-alien-desc"></p>
+          <div class="result-actions">
+            <button class="btn-omnitrix-primary" id="btn-quiz-transform-now">TRANSFORM INTO THIS ALIEN</button>
+            <button class="btn-omnitrix-secondary" id="btn-retake-quiz">RE-CALIBRATE DNA</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: GALVAN ARCHIVES & LORE ==================== -->
+    <section class="tab-content" id="tab-lore">
+      <div class="lore-container">
+        
+        <div class="lore-hero">
+          <div class="section-badge">CLASSIFIED AZMUTH LOGS</div>
+          <h2 class="lore-title">THE OMNITRIX &amp; THE CODON STREAM</h2>
+          <p class="lore-subtitle">
+            Transcribed from the central data core on Galvan Prime by First Thinker Azmuth.
+          </p>
+        </div>
+
+        <div class="lore-cards-grid">
+          
+          <div class="lore-card">
+            <div class="lore-icon">🪐</div>
+            <h3>Origin of the Omnitrix</h3>
+            <p>
+              Created by Azmuth, the smartest being in five galaxies, the Omnitrix was conceived not as a weapon, but as a peace-keeping instrument. Its purpose: to preserve the genetic samples of over 1,000,000 sentient species across the universe in case of extinction-level cosmic disasters, allowing different species to literally "walk in each other's shoes."
+            </p>
+          </div>
+
+          <div class="lore-card">
+            <div class="lore-icon">🧬</div>
+            <h3>The Codon Stream &amp; Primus</h3>
+            <p>
+              The Omnitrix does not store billions of physical cells inside its wrist chassis. Instead, it maintains a quantum subspace uplink to the artificial planet <strong>Primus</strong>, where the Codon Stream—a celestial river containing active DNA matrices—streams wireless genetic sequences directly to the user's Omnitrix upon dial selection.
+            </p>
+          </div>
+
+          <div class="lore-card">
+            <div class="lore-icon">⚙️</div>
+            <h3>Dial Modes &amp; Fail-Safes</h3>
+            <p>
+              The Omnitrix includes sophisticated Galvan safeguards:
+            </p>
+            <ul class="lore-list">
+              <li><strong>Active Mode (Green):</strong> Ready for cellular reconfiguration and deployment.</li>
+              <li><strong>Recharge Timeout (Red):</strong> Protects human DNA from cellular degradation after prolonged high-output shifts.</li>
+              <li><strong>Self-Destruct (Yellow):</strong> Azmuth's ultimate fail-safe. If allowed to charge for days, the ripple can destabilize universal space-time.</li>
+              <li><strong>DNA Repair Wave:</strong> Emits a restorative burst capable of curing genetic corruptions like the Highbreed plague.</li>
+            </ul>
+          </div>
+
+          <div class="lore-card">
+            <div class="lore-icon">⚡</div>
+            <h3>The Evolutionary Function (Ultimates)</h3>
+            <p>
+              When Albedo copied and modified the Omnitrix into the Ultimatrix, he forced DNA samples through a hyper-accelerated "Worst-Case Scenario" simulation of 1,000,000 years of non-stop galactic warfare. This created battle-hardened "Ultimate Forms" with enhanced armor, weaponry, and aggression.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== MODAL: FULL ALIEN DNA INSPECTION ==================== -->
+  <div class="modal-backdrop" id="alien-modal" style="display: none;">
+    <div class="modal-frame">
+      <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+      
+      <div class="modal-content-grid">
+        
+        <!-- Left: Holographic Avatar & DNA Code -->
+        <div class="modal-left">
+          <div class="modal-hologram-stage">
+            <div class="stage-rings"></div>
+            <div class="modal-avatar-container" id="modal-avatar-box"></div>
+          </div>
+          <div class="modal-dna-badge" id="modal-dna-code">DNA-PYR-001</div>
+          <div class="modal-era-badge" id="modal-era-badge">CLASSIC TEN</div>
+          <button class="btn-omnitrix-primary modal-transform-btn" id="modal-transform-action-btn">
+            <span class="btn-flash"></span>
+            <span>TRANSFORM NOW</span>
+          </button>
+        </div>
+
+        <!-- Right: In-Depth Galvan Dossier -->
+        <div class="modal-right">
+          <div class="modal-header-info">
+            <h2 class="modal-alien-name" id="modal-alien-name">HEATBLAST</h2>
+            <div class="modal-species-line">
+              SPECIES: <span class="highlight" id="modal-species">Pyronite</span> &bull; 
+              HOMEWORLD: <span class="highlight" id="modal-homeworld">Pyros</span>
+            </div>
+            <div class="modal-quote" id="modal-quote">"Think fast! Things are about to heat up!"</div>
+          </div>
+
+          <!-- Description -->
+          <p class="modal-description" id="modal-description"></p>
+
+          <!-- Physical Specs -->
+          <div class="modal-specs-row">
+            <div class="spec-pill">
+              <span class="spec-label">HEIGHT</span>
+              <span class="spec-val" id="modal-height">6 ft 4 in</span>
+            </div>
+            <div class="spec-pill">
+              <span class="spec-label">WEIGHT</span>
+              <span class="spec-val" id="modal-weight">220 lbs</span>
+            </div>
+            <div class="spec-pill">
+              <span class="spec-label">COMBAT CLASS</span>
+              <span class="spec-val" id="modal-class">Fire &amp; Energy</span>
+            </div>
+          </div>
+
+          <!-- Power Attribute Bars / Radar -->
+          <div class="modal-stats-section">
+            <h4 class="section-title">POWER ATTRIBUTE MATRIX</h4>
+            <div class="stats-bars-container" id="modal-stats-bars">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Abilities & Weaknesses -->
+          <div class="modal-dual-column">
+            <div class="modal-column">
+              <h4 class="section-title text-green">PRIMARY CAPABILITIES</h4>
+              <ul class="modal-bullet-list" id="modal-abilities-list"></ul>
+            </div>
+            <div class="modal-column">
+              <h4 class="section-title text-red">VULNERABILITIES &amp; WEAKNESSES</h4>
+              <ul class="modal-bullet-list red-bullets" id="modal-weaknesses-list"></ul>
+            </div>
+          </div>
+
+          <!-- Signature Move -->
+          <div class="signature-move-box">
+            <div class="sig-badge">SIGNATURE TACTICAL MOVE</div>
+            <div class="sig-title" id="modal-signature-move">Supernova Meteor Blast</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN FLASH / TRANSFORMATION OVERLAY ==================== -->
+  <div class="transformation-overlay" id="transformation-overlay">
+    <div class="trans-shockwave"></div>
+    <div class="trans-omnitrix-silhouette">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#39ff14" stroke-width="4"/>
+        <polygon points="26,20 74,20 50,48" fill="#39ff14"/>
+        <polygon points="26,80 74,80 50,52" fill="#39ff14"/>
+      </svg>
+    </div>
+    <div class="trans-alien-announcement" id="trans-alien-announcement">
+      <div class="trans-sub">GENETIC RECONFIGURATION COMPLETE</div>
+      <div class="trans-name" id="trans-alien-name">HEATBLAST!</div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="aliens-data.js"></script>
+  <script src="alien-icons.js"></script>
+  <script src="sound-fx.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
